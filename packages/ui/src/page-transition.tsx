@@ -2,8 +2,11 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 export function PageTransition({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const reduce = useReducedMotion();
-  return <motion.main initial={reduce ? false : { opacity: 0, y: 12 }} animate={reduce ? undefined : { opacity: 1, y: 0 }} transition={{ duration: .35, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.main>;
+  if (reduce) return <main key={pathname}>{children}</main>;
+  return <motion.main key={pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.main>;
 }
