@@ -1,1 +1,18 @@
-export default function AboutPage() { return <main className="placeholder"><section className="page-shell container"><p className="label">Portfolio</p><h1 className="headline" style={{ marginTop: 40 }}>About</h1><p style={{ marginTop: 48, color: "var(--color-text-muted)", fontSize: 22 }}>About page placeholder</p></section></main>; }
+import type { Metadata } from "next";
+import { fetchAboutContent, fetchProfile } from "../../lib/content";
+import { AboutView } from "./about-view";
+
+export const metadata: Metadata = {
+  title: "About | Abdullah Al Mamun",
+  description: "Learn about Abdullah Al Mamun, a full-stack developer and EEE student from Dhaka.",
+  openGraph: {
+    title: "About | Abdullah Al Mamun",
+    description: "A full-stack developer and EEE student turning ideas into working products.",
+    type: "website",
+  },
+};
+
+export default async function AboutPage() {
+  const [content, profile] = await Promise.all([fetchAboutContent(), fetchProfile()]);
+  return <AboutView content={content} profile={profile} />;
+}

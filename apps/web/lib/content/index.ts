@@ -1,4 +1,4 @@
-import type { HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
+import type { AboutContent, HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
 
 const projects: Project[] = [
   { id: "devstack", name: "DevStack", summary: "A developer workspace for shipping full-stack products.", stack: ["React", "TypeScript", "Tailwind"], category: "frontend", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
@@ -18,6 +18,50 @@ const skills: SkillGroup[] = [
 
 const profile: Profile = { name: "Abdullah Al Mamun", role: "Full Stack Developer", location: "Dhaka, Bangladesh", bio: "I build full stack web apps with Next.js, Express and MongoDB.", email: "[YOUR EMAIL]" };
 const messages: Message[] = [];
+const aboutContent: AboutContent = {
+  heroKicker: "Portfolio",
+  heroTitle: "About",
+  heroBody: "Full stack developer and EEE student from Dhaka, turning ideas into working products, from the database to the interface.",
+  techChips: [
+    { label: "Next.js", icon: "N", tone: "lime" },
+    { label: "React", icon: "◎", tone: "light" },
+    { label: "TypeScript", icon: "TS", tone: "muted" },
+    { label: "Node.js", icon: "JS", tone: "light" },
+    { label: "Express.js", icon: "ex", tone: "lime" },
+    { label: "MongoDB", icon: "◒", tone: "muted" },
+    { label: "Tailwind CSS", icon: "≋", tone: "light" },
+    { label: "Git & GitHub", icon: "●", tone: "lime" },
+    { label: "Vercel", icon: "▲", tone: "muted" },
+    { label: "BetterAuth", icon: "H", tone: "light" },
+  ],
+  introEyebrow: "Hello",
+  introTitle: "Hi, I’m Abdullah Al Mamun.",
+  introLead: "I’m a full stack developer and EEE student in Dhaka. I like taking an idea from an empty database to a polished interface that people actually enjoy using.",
+  introBody: "Right now I’m building projects with Next.js, Express and MongoDB, and open to junior roles and freelance work.",
+  cvLabel: "Download CV",
+  educationEyebrow: "Education",
+  educationTitle: "BSc in Electrical and Electronic Engineering",
+  educationSchool: "Presidency University, Dhaka",
+  posterEyebrow: "Open to work",
+  posterHeadline: "you don’t need more ideas,",
+  posterAccent: "EXECUTION,",
+  posterBody: "you need someone to build it",
+  posterLinkLabel: "Let’s talk",
+  processEyebrow: "/",
+  processTitle: "How I build",
+  processIntro: "A sample four-week plan for a small project.",
+  processWeeks: ["Week 1", "Week 2", "Week 3", "Week 4"],
+  processSteps: [
+    { label: "Plan", week: 1, span: 1, tone: "lime" },
+    { label: "Design", week: 1, span: 2, tone: "dark" },
+    { label: "Build", week: 2, span: 2, tone: "light" },
+    { label: "Ship", week: 4, span: 1, tone: "muted" },
+  ],
+  marqueeWords: ["Next.js", "Express", "MongoDB", "TypeScript", "Tailwind"],
+  ctaLabel: "That’s all for now",
+  ctaTitle: "Got a project in mind? Let’s talk.",
+  ctaLinkLabel: "Get in touch",
+};
 const projectsContent: ProjectsContent = {
   eyebrow: "Selected work",
   title: "Projects I’ve built and shipped",
@@ -58,5 +102,6 @@ export async function fetchProfile(): Promise<Profile> { return { ...profile }; 
 export async function fetchMessages(): Promise<Message[]> { return messages.map(message => ({ ...message })); }
 export async function fetchHomeContent(): Promise<HomeContent> { return { ...homeContent }; }
 export async function fetchProjectsContent(): Promise<ProjectsContent> { return { ...projectsContent, filters: projectsContent.filters.map(filter => ({ ...filter })) }; }
+export async function fetchAboutContent(): Promise<AboutContent> { return { ...aboutContent, techChips: aboutContent.techChips.map(chip => ({ ...chip })), processWeeks: [...aboutContent.processWeeks], processSteps: aboutContent.processSteps.map(step => ({ ...step })), marqueeWords: [...aboutContent.marqueeWords] }; }
 
-export type { HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
+export type { AboutContent, HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";

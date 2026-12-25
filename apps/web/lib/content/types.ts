@@ -66,3 +66,45 @@ export type ProjectsContent = {
   ctaTitle: string;
   ctaLinkLabel: string;
 };
+
+export type AboutTechChip = {
+  label: string;
+  icon: string;
+  tone: "lime" | "light" | "muted";
+};
+
+export type AboutProcessStep = {
+  label: string;
+  week: number;
+  span: number;
+  tone: "lime" | "dark" | "light" | "muted";
+};
+
+export type AboutContent = {
+  heroKicker: string;
+  heroTitle: string;
+  heroBody: string;
+  techChips: AboutTechChip[];
+  introEyebrow: string;
+  introTitle: string;
+  introLead: string;
+  introBody: string;
+  cvLabel: string;
+  educationEyebrow: string;
+  educationTitle: string;
+  educationSchool: string;
+  posterEyebrow: string;
+  posterHeadline: string;
+  posterAccent: string;
+  posterBody: string;
+  posterLinkLabel: string;
+  processEyebrow: string;
+  processTitle: string;
+  processIntro: string;
+  processWeeks: string[];
+  processSteps: AboutProcessStep[];
+  marqueeWords: string[];
+  ctaLabel: string;
+  ctaTitle: string;
+  ctaLinkLabel: string;
+};
