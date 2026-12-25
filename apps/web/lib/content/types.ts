@@ -3,8 +3,11 @@ export type Project = {
   name: string;
   summary: string;
   stack: string[];
+  category: "full-stack" | "frontend";
   href: string;
   image: string;
+  liveUrl: string | null;
+  sourceUrl: string | null;
 };
 
 export type SkillGroup = {
@@ -47,6 +50,18 @@ export type HomeContent = {
   skillsLabel: string;
   skillsTitle: string;
   skillsIntro: string;
+  ctaLabel: string;
+  ctaTitle: string;
+  ctaLinkLabel: string;
+};
+
+export type ProjectsContent = {
+  eyebrow: string;
+  title: string;
+  filters: { label: string; value: "all" | Project["category"] }[];
+  liveLabel: string;
+  sourceLabel: string;
+  unavailableLabel: string;
   ctaLabel: string;
   ctaTitle: string;
   ctaLinkLabel: string;

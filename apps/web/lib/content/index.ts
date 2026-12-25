@@ -1,10 +1,10 @@
-import type { HomeContent, Message, Profile, Project, SkillGroup } from "./types";
+import type { HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
 
 const projects: Project[] = [
-  { id: "devstack", name: "DevStack", summary: "A developer workspace for shipping full-stack products.", stack: ["React", "TypeScript", "Tailwind"], href: "/projects", image: "/project-placeholder.svg" },
-  { id: "bazardor", name: "Bazardor", summary: "A marketplace experience with a focused product flow.", stack: ["Next.js", "BetterAuth"], href: "/projects", image: "/project-placeholder.svg" },
-  { id: "studiospace", name: "StudioSpace", summary: "A booking platform for creative spaces and teams.", stack: ["Full stack", "Bookings"], href: "/projects", image: "/project-placeholder.svg" },
-  { id: "fixmate", name: "FixMate", summary: "A service platform connecting people with trusted help.", stack: ["Full stack", "Stripe"], href: "/projects", image: "/project-placeholder.svg" },
+  { id: "devstack", name: "DevStack", summary: "A developer workspace for shipping full-stack products.", stack: ["React", "TypeScript", "Tailwind"], category: "frontend", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
+  { id: "bazardor", name: "Bazardor", summary: "A marketplace experience with a focused product flow.", stack: ["Next.js", "BetterAuth"], category: "full-stack", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
+  { id: "studiospace", name: "StudioSpace", summary: "A booking platform for creative spaces and teams.", stack: ["Full stack", "Bookings"], category: "full-stack", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
+  { id: "fixmate", name: "FixMate", summary: "A service platform connecting people with trusted help.", stack: ["Full stack", "Stripe"], category: "full-stack", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
 ];
 
 const skills: SkillGroup[] = [
@@ -18,6 +18,21 @@ const skills: SkillGroup[] = [
 
 const profile: Profile = { name: "Abdullah Al Mamun", role: "Full Stack Developer", location: "Dhaka, Bangladesh", bio: "I build full stack web apps with Next.js, Express and MongoDB.", email: "[YOUR EMAIL]" };
 const messages: Message[] = [];
+const projectsContent: ProjectsContent = {
+  eyebrow: "Selected work",
+  title: "Projects I’ve built and shipped",
+  filters: [
+    { label: "All", value: "all" },
+    { label: "Full stack", value: "full-stack" },
+    { label: "Frontend", value: "frontend" },
+  ],
+  liveLabel: "Live site",
+  sourceLabel: "Source",
+  unavailableLabel: "Not published yet",
+  ctaLabel: "That’s all for now",
+  ctaTitle: "Got a project in mind? Let’s talk.",
+  ctaLinkLabel: "Get in touch",
+};
 const homeContent: HomeContent = {
   heroLabel: "Portrait",
   heroTitle: "Full Stack Developer",
@@ -42,5 +57,6 @@ export async function fetchSkills(): Promise<SkillGroup[]> { return skills.map(g
 export async function fetchProfile(): Promise<Profile> { return { ...profile }; }
 export async function fetchMessages(): Promise<Message[]> { return messages.map(message => ({ ...message })); }
 export async function fetchHomeContent(): Promise<HomeContent> { return { ...homeContent }; }
+export async function fetchProjectsContent(): Promise<ProjectsContent> { return { ...projectsContent, filters: projectsContent.filters.map(filter => ({ ...filter })) }; }
 
-export type { HomeContent, Message, Profile, Project, SkillGroup } from "./types";
+export type { HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
