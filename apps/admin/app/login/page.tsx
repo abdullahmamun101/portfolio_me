@@ -1,0 +1,2 @@
+import LoginForm from "../../components/login-form";
+export default function LoginPage() { return <main className="login-page"><div className="login-ornament" aria-hidden="true" /><section className="login-card"><div className="login-brand">AM<span>.</span></div><p className="label">Portfolio admin</p><h1>Welcome back</h1><p className="login-intro">Sign in to manage what visitors see.</p><LoginForm /></section></main>; }
