@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../../apps/web/app/projects/page.tsx"],"sourcesContent":["export default function ProjectsPage() { return <main className=\"placeholder\"><section className=\"page-shell container\"><p className=\"label\">Selected work</p><h1 className=\"headline\" style={{ maxWidth: 900, marginTop: 40 }}>Projects I’ve built and shipped</h1><p style={{ marginTop: 48, color: \"var(--color-text-muted)\", fontSize: 22 }}>Projects page placeholder</p></section></main>; }\n"],"names":["ProjectsPage","className","style","maxWidth","marginTop","color","fontSize"],"mappings":"kCAAe,SAASA,EAAiB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,UAAU,uBAAc,CAAA,EAAA,EAAA,IAAA,EAAC,UAAA,CAAQA,UAAU,iCAAuB,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,iBAAQ,kBAAiB,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,WAAWC,MAAO,CAAEC,SAAU,IAAKC,UAAW,EAAG,WAAG,oCAAoC,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEF,MAAO,CAAEE,UAAW,GAAIC,MAAO,0BAA2BC,SAAU,EAAG,WAAG,kCAAgD"}},
+    {"offset": {"line": 0, "column": 509}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 515}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 543}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

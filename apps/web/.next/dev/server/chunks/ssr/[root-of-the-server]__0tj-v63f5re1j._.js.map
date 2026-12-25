@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Projects/Portfolio/apps/web/app/page.tsx"],"sourcesContent":["export default function HomePage() { return <main className=\"placeholder\"><section className=\"page-shell dot-grid\" style={{ backgroundColor: \"var(--color-inverse-bg)\", color: \"var(--color-on-inverse)\" }}><div className=\"container\"><p className=\"label\" style={{ color: \"var(--color-on-inverse-muted)\" }}>Home placeholder</p><h1 className=\"display\" style={{ marginTop: \"clamp(180px, 25vh, 340px)\" }}>Home</h1></div></section></main>; }\n"],"names":["HomePage","className","style","backgroundColor","color","marginTop"],"mappings":";;;;;;AAAe,SAASA;IAAa,qBAAO,6VAAC;QAAKC,WAAU;kBAAc,cAAA,6VAAC;YAAQA,WAAU;YAAsBC,OAAO;gBAAEC,iBAAiB;gBAA2BC,OAAO;YAA0B;sBAAG,cAAA,6VAAC;gBAAIH,WAAU;;kCAAY,6VAAC;wBAAEA,WAAU;wBAAQC,OAAO;4BAAEE,OAAO;wBAAgC;kCAAG;;;;;;kCAAoB,6VAAC;wBAAGH,WAAU;wBAAUC,OAAO;4BAAEG,WAAW;wBAA4B;kCAAG;;;;;;;;;;;;;;;;;;;;;;AAAkC"}}]
+}

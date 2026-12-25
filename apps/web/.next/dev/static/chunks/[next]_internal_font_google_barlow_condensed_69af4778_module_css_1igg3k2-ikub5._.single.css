@@ -1,0 +1,235 @@
+/* [next]/internal/font/google/barlow_condensed_69af4778.module.css [app-client] (css) */
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/fa41de9640124a4d-s.1d-sntx06f8y3.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/1907642c95f34189-s.2ltcdy5xnha9g.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/e20dfa95c73a6316-s.p.3d6i4da_ip1uz.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/64e189b89b4438a1-s.3p8tl8jdqjlr3.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/661a0239904177b2-s.0rtonoj9mvxw-.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/c555378a5ee6864d-s.p.33wm5gan_xgn4.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/c8f669cd9714f1c8-s.3e2zr0c-f6tl3.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/79eb4a755e24d102-s.1-2k0l9az9clv.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/bedecdb87cb444af-s.p.02d3pf396kpkp.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/bb6ac904f1a58ad1-s.03rjxozyto5ov.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/e33cbc4d80272611-s.22btp1s6p9ykz.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/fe4dd336abb0f76d-s.p.161_jydx6c0ui.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/149fec7cbebdd4e3-s.3k9l69oe21zw_.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/afba2cc6d382d972-s.3ceub4vhf9cuh.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../media/1c4e9d4328a7e0f9-s.p.0xf8lnqelv8sb.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/c230f5cedd6adcc0-s.33sztrngv_ieb.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/13355f8808aafd40-s.198xu-2bu0foz.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../media/bf56aec03b6c512f-s.p.2-6hkzwn24m5-.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/39bdd36e1450d69d-s.38t85nkp60tez.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/f88683b112f86fce-s.2omtmoo94goav.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../media/066ba92c8fc1c222-s.p.3lj349bs9hfu1.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/31d568f801a64fa3-s.2dbbbbabmw4n4.woff2") format("woff2");
+  unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/c0a0872b54d5f580-s.1oqo1buse5xew.woff2") format("woff2");
+  unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Barlow Condensed;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../media/2da4f60ed3b00b11-s.p.0xxdg0o7uh536.woff2") format("woff2");
+  unicode-range: U+??, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Barlow Condensed Fallback;
+  src: local(Arial);
+  ascent-override: 130.73%;
+  descent-override: 26.15%;
+  line-gap-override: 0.0%;
+  size-adjust: 76.49%;
+}
+
+.barlow_condensed_69af4778-module__aYQYGW__className {
+  font-family: Barlow Condensed, Barlow Condensed Fallback;
+}
+
+.barlow_condensed_69af4778-module__aYQYGW__variable {
+  --font-barlow: "Barlow Condensed", "Barlow Condensed Fallback";
+}
+
+/*# sourceMappingURL=%5Bnext%5D_internal_font_google_barlow_condensed_69af4778_module_css_1igg3k2-ikub5._.single.css.map*/

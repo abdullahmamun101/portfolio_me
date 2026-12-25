@@ -1,0 +1,1 @@
+export default function AboutPage() { return <main className="placeholder"><section className="page-shell container"><p className="label">Portfolio</p><h1 className="headline" style={{ marginTop: 40 }}>About</h1><p style={{ marginTop: 48, color: "var(--color-text-muted)", fontSize: 22 }}>About page placeholder</p></section></main>; }

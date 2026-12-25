@@ -1,0 +1,1 @@
+export default function ContactPage() { return <main className="placeholder"><section className="page-shell container"><p className="label">Let’s talk</p><h1 className="headline" style={{ marginTop: 40 }}>Contact</h1><p style={{ marginTop: 48, color: "var(--color-text-muted)", fontSize: 22 }}>Contact page placeholder</p></section></main>; }
