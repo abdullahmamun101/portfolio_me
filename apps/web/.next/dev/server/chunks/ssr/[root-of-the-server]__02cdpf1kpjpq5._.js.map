@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Projects/Portfolio/apps/web/app/projects/page.tsx"],"sourcesContent":["export default function ProjectsPage() { return <main className=\"placeholder\"><section className=\"page-shell container\"><p className=\"label\">Selected work</p><h1 className=\"headline\" style={{ maxWidth: 900, marginTop: 40 }}>Projects I’ve built and shipped</h1><p style={{ marginTop: 48, color: \"var(--color-text-muted)\", fontSize: 22 }}>Projects page placeholder</p></section></main>; }\n"],"names":["ProjectsPage","className","style","maxWidth","marginTop","color","fontSize"],"mappings":";;;;;;AAAe,SAASA;IAAiB,qBAAO,6VAAC;QAAKC,WAAU;kBAAc,cAAA,6VAAC;YAAQA,WAAU;;8BAAuB,6VAAC;oBAAEA,WAAU;8BAAQ;;;;;;8BAAiB,6VAAC;oBAAGA,WAAU;oBAAWC,OAAO;wBAAEC,UAAU;wBAAKC,WAAW;oBAAG;8BAAG;;;;;;8BAAoC,6VAAC;oBAAEF,OAAO;wBAAEE,WAAW;wBAAIC,OAAO;wBAA2BC,UAAU;oBAAG;8BAAG;;;;;;;;;;;;;;;;;AAAgD"}}]
-}

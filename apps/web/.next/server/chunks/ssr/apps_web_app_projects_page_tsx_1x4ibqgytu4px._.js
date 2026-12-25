@@ -1,3 +1,0 @@
-module.exports=[49253,a=>{"use strict";var b=a.i(14021);a.s(["default",0,function(){return(0,b.jsx)("main",{className:"placeholder",children:(0,b.jsxs)("section",{className:"page-shell container",children:[(0,b.jsx)("p",{className:"label",children:"Selected work"}),(0,b.jsx)("h1",{className:"headline",style:{maxWidth:900,marginTop:40},children:"Projects I’ve built and shipped"}),(0,b.jsx)("p",{style:{marginTop:48,color:"var(--color-text-muted)",fontSize:22},children:"Projects page placeholder"})]})})}])},1506,function(a){a.n(a.i(49253))}];
-
-//# sourceMappingURL=apps_web_app_projects_page_tsx_1x4ibqgytu4px._.js.map

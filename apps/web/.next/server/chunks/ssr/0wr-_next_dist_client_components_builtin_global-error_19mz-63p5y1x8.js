@@ -1,3 +1,0 @@
-module.exports=[45334,a=>{"use strict";var b=a.i(4817);a.n(b)},4817,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(65135);a.n(d("[project]/node_modules/.pnpm/next@16.5.3_@babel+core@7.2_227d4d4c1491776a9e1c287c9d527fde/node_modules/next/dist/client/components/builtin/global-error.js"))},22051,function(a){a.n(a.i(45334))}];
-
-//# sourceMappingURL=0wr-_next_dist_client_components_builtin_global-error_19mz-63p5y1x8.js.map

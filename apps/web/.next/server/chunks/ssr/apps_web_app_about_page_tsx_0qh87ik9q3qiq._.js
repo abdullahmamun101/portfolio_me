@@ -1,3 +1,0 @@
-module.exports=[52332,a=>{"use strict";var b=a.i(14021);a.s(["default",0,function(){return(0,b.jsx)("main",{className:"placeholder",children:(0,b.jsxs)("section",{className:"page-shell container",children:[(0,b.jsx)("p",{className:"label",children:"Portfolio"}),(0,b.jsx)("h1",{className:"headline",style:{marginTop:40},children:"About"}),(0,b.jsx)("p",{style:{marginTop:48,color:"var(--color-text-muted)",fontSize:22},children:"About page placeholder"})]})})}])},47121,function(a){a.n(a.i(52332))}];
-
-//# sourceMappingURL=apps_web_app_about_page_tsx_0qh87ik9q3qiq._.js.map

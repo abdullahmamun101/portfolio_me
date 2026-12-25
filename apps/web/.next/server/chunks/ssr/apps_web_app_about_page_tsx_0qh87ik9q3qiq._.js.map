@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../../apps/web/app/about/page.tsx"],"sourcesContent":["export default function AboutPage() { return <main className=\"placeholder\"><section className=\"page-shell container\"><p className=\"label\">Portfolio</p><h1 className=\"headline\" style={{ marginTop: 40 }}>About</h1><p style={{ marginTop: 48, color: \"var(--color-text-muted)\", fontSize: 22 }}>About page placeholder</p></section></main>; }\n"],"names":["AboutPage","className","style","marginTop","color","fontSize"],"mappings":"kCAAe,SAASA,EAAc,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,UAAU,uBAAc,CAAA,EAAA,EAAA,IAAA,EAAC,UAAA,CAAQA,UAAU,iCAAuB,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,iBAAQ,cAAa,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,WAAWC,MAAO,CAAEC,UAAW,EAAG,WAAG,UAAU,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAED,MAAO,CAAEC,UAAW,GAAIC,MAAO,0BAA2BC,SAAU,EAAG,WAAG,+BAA6C"}},
-    {"offset": {"line": 0, "column": 463}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 470}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 498}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}

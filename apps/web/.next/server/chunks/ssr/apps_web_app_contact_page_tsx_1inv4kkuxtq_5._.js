@@ -1,3 +1,0 @@
-module.exports=[81484,a=>{"use strict";var b=a.i(14021);a.s(["default",0,function(){return(0,b.jsx)("main",{className:"placeholder",children:(0,b.jsxs)("section",{className:"page-shell container",children:[(0,b.jsx)("p",{className:"label",children:"Let’s talk"}),(0,b.jsx)("h1",{className:"headline",style:{marginTop:40},children:"Contact"}),(0,b.jsx)("p",{style:{marginTop:48,color:"var(--color-text-muted)",fontSize:22},children:"Contact page placeholder"})]})})}])},34730,function(a){a.n(a.i(81484))}];
-
-//# sourceMappingURL=apps_web_app_contact_page_tsx_1inv4kkuxtq_5._.js.map

@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../../apps/web/app/page.tsx"],"sourcesContent":["export default function HomePage() { return <main className=\"placeholder\"><section className=\"page-shell dot-grid\" style={{ backgroundColor: \"var(--color-inverse-bg)\", color: \"var(--color-on-inverse)\" }}><div className=\"container\"><p className=\"label\" style={{ color: \"var(--color-on-inverse-muted)\" }}>Home placeholder</p><h1 className=\"display\" style={{ marginTop: \"clamp(180px, 25vh, 340px)\" }}>Home</h1></div></section></main>; }\n"],"names":["HomePage","className","style","backgroundColor","color","marginTop"],"mappings":"kCAAe,SAASA,EAAa,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,UAAU,uBAAc,CAAA,EAAA,EAAA,GAAA,EAAC,UAAA,CAAQA,UAAU,sBAAsBC,MAAO,CAAEC,gBAAiB,0BAA2BC,MAAO,yBAA0B,WAAG,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIH,UAAU,sBAAY,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,QAAQC,MAAO,CAAEE,MAAO,+BAAgC,WAAG,qBAAoB,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGH,UAAU,UAAUC,MAAO,CAAEG,UAAW,2BAA4B,WAAG,eAAkC"}},
-    {"offset": {"line": 0, "column": 554}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 561}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 589}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
