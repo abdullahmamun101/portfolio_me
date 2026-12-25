@@ -24,6 +24,21 @@ export type Profile = {
   location: string;
   bio: string;
   email: string;
+  socialLinks?: { label: string; href: string }[];
+  portraitUrl?: string | null;
+  cvUrl?: string | null;
+  education?: { title: string; school: string }[];
+  processSteps?: { label: string; week: number; span: number; tone: string }[];
+  openToWork?: boolean;
+};
+
+export type Settings = {
+  siteTitle: string;
+  description: string;
+  contactEmail: string;
+  openToWork: boolean;
+  socialLinks: { label: string; href: string }[];
+  navigationLabels: Record<string, string>;
 };
 
 export type Message = {

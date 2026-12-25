@@ -17,11 +17,11 @@ function ProjectLinks({ project, content }: { project: Project; content: Project
   </div>;
 }
 
-function ProjectCard({ project, index, content }: { project: Project; index: number; content: ProjectsContent }) {
+function ProjectCard({ project, index, total, content }: { project: Project; index: number; total: number; content: ProjectsContent }) {
   return <motion.article layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className={styles.projectCard}>
     <Link href={project.href} className={styles.projectPreview} aria-label={`Open ${project.name} project`}>
       <div className={styles.browserBar} aria-hidden="true"><i /><i /><i /><span /></div>
-      <div className={styles.previewBody}><Image src={project.image} alt={`${project.name} project preview`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 45vw" /><span className={styles.projectIndex}>{String(index + 1).padStart(2, "0")} / 04</span></div>
+      <div className={styles.previewBody}><Image src={project.image} alt={`${project.name} project preview`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 45vw" /><span className={styles.projectIndex}>{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></div>
     </Link>
     <div className={styles.projectMeta}>
       <div className={styles.projectTitleRow}><Link href={project.href} className={styles.projectTitle}><span className={styles.projectArrow} aria-hidden="true">→</span>{project.name}</Link></div>
@@ -60,7 +60,7 @@ export function ProjectsView({ projects, content, profile }: { projects: Project
     </section>
     <section className={`${styles.container} ${styles.projectGrid}`} aria-live="polite" aria-label="Project results">
       <AnimatePresence mode="popLayout" initial={!reduce}>
-        {visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} content={content} />)}
+        {visibleProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} total={visibleProjects.length} content={content} />)}
       </AnimatePresence>
       {visibleProjects.length === 0 ? <motion.div className={styles.emptyState} initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} role="status"><span className={styles.emptyMark} aria-hidden="true">+</span><h2>No projects in this filter yet.</h2><p>Try another category or return to all projects.</p><button type="button" className={styles.outlineButton} onClick={() => selectFilter("all")}>View all projects</button></motion.div> : null}
     </section>

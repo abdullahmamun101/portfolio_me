@@ -1,4 +1,4 @@
-import type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, SkillGroup } from "./types";
+import type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, Settings, SkillGroup } from "./types";
 
 const projects: Project[] = [
   { id: "devstack", name: "DevStack", summary: "A developer workspace for shipping full-stack products.", stack: ["React", "TypeScript", "Tailwind"], category: "frontend", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
@@ -21,7 +21,7 @@ const messages: Message[] = [];
 const contactContent: ContactContent = {
   eyebrow: "Let’s design something together. Write to", intro: "Email is the quickest way to start a conversation.", emailUnavailable: "Email not configured yet", copyLabel: "Click to copy", copiedLabel: "Copied to clipboard",
   getStartedLabel: "Get Started", getStartedLinkLabel: "Go", projectsLabel: "Projects", aboutLabel: "About", homeLabel: "Home", locationLabel: "Location", availability: "Open to junior roles & freelance projects", socialLabel: "Social",
-  socials: [{ label: "GitHub", href: null }, { label: "LinkedIn", href: null }], formTitle: "Or send a message", nameLabel: "Name", emailLabel: "Email", messageLabel: "Message", namePlaceholder: "Your name", emailPlaceholder: "you@example.com", messagePlaceholder: "Tell me a little about the project", submitLabel: "Send message", sendingLabel: "Sending…", successMessage: "Thanks — your message is ready to be connected to the admin inbox.", errorMessage: "Please check the form and try again.", ctaLabel: "That’s all for now", ctaTitle: "Got a project in mind? Let’s talk.", ctaLinkLabel: "Back to home",
+  socials: [{ label: "GitHub", href: null }, { label: "LinkedIn", href: null }], formTitle: "Or send a message", nameLabel: "Name", emailLabel: "Email", messageLabel: "Message", namePlaceholder: "Your name", emailPlaceholder: "you@example.com", messagePlaceholder: "Tell me a little about the project", submitLabel: "Send message", sendingLabel: "Sending…", successMessage: "Thanks — your message has been sent.", errorMessage: "Please check the form and try again.", ctaLabel: "That’s all for now", ctaTitle: "Got a project in mind? Let’s talk.", ctaLinkLabel: "Back to home",
 };
 const aboutContent: AboutContent = {
   heroKicker: "Portfolio",
@@ -101,9 +101,35 @@ const homeContent: HomeContent = {
   ctaLinkLabel: "Get in touch",
 };
 
-export async function fetchProjects(): Promise<Project[]> { return projects.map(project => ({ ...project, stack: [...project.stack] })); }
-export async function fetchSkills(): Promise<SkillGroup[]> { return skills.map(group => ({ ...group, skills: [...group.skills] })); }
-export async function fetchProfile(): Promise<Profile> { return { ...profile }; }
+const CONTENT_REVALIDATE_SECONDS = 60 * 60;
+const CONTENT_TAGS = { projects: "content-projects", skills: "content-skills", profile: "content-profile", settings: "content-settings" } as const;
+const cloneProjects = (items: Project[]) => items.map(project => ({ ...project, stack: [...project.stack] }));
+const cloneSkills = (items: SkillGroup[]) => items.map(group => ({ ...group, skills: [...group.skills] }));
+const cloneProfile = (): Profile => ({ ...profile, socialLinks: [], education: [], processSteps: [], openToWork: false });
+const seedSettings: Settings = { siteTitle: profile.name, description: profile.bio, contactEmail: profile.email, openToWork: false, socialLinks: [], navigationLabels: {} };
+
+async function publicContent<T>(path: string, tag: string, fallback: () => T): Promise<T> {
+  const base = process.env.ADMIN_API_URL?.replace(/\/$/, "");
+  if (!base) { console.error(`[content] ADMIN_API_URL is not configured; using bundled data for ${path}`); return fallback(); }
+  try {
+    const response = await fetch(`${base}${path}`, { next: { revalidate: CONTENT_REVALIDATE_SECONDS, tags: [tag] } });
+    if (!response.ok) throw new Error(`Admin API returned ${response.status}`);
+    const data = await response.json() as T | null;
+    if (data === null || data === undefined) {
+      console.error(`[content] Empty response for ${path}; using bundled data`);
+      return fallback();
+    }
+    return data;
+  } catch (error) {
+    console.error(`[content] Failed to load ${path}; using bundled data`, error);
+    return fallback();
+  }
+}
+
+export async function fetchProjects(options?: { featured?: boolean }): Promise<Project[]> { const path = options?.featured ? "/api/public/projects?featured=true" : "/api/public/projects"; return publicContent<Project[]>(path, CONTENT_TAGS.projects, () => options?.featured ? cloneProjects(projects.slice(0, 3)) : cloneProjects(projects)); }
+export async function fetchSkills(): Promise<SkillGroup[]> { return publicContent<SkillGroup[]>("/api/public/skills", CONTENT_TAGS.skills, () => cloneSkills(skills)); }
+export async function fetchProfile(): Promise<Profile> { return publicContent<Profile>("/api/public/profile", CONTENT_TAGS.profile, cloneProfile); }
+export async function fetchSettings(): Promise<Settings> { return publicContent<Settings>("/api/public/settings", CONTENT_TAGS.settings, () => ({ ...seedSettings, socialLinks: [], navigationLabels: {} })); }
 export async function fetchMessages(): Promise<Message[]> { return messages.map(message => ({ ...message })); }
 export async function fetchHomeContent(): Promise<HomeContent> { return { ...homeContent }; }
 export async function fetchProjectsContent(): Promise<ProjectsContent> { return { ...projectsContent, filters: projectsContent.filters.map(filter => ({ ...filter })) }; }
@@ -114,7 +140,12 @@ export async function sendMessage(input: SendMessageInput): Promise<void> {
   if (input.name.trim().length < 2) throw new Error("Please enter your name.");
   if (!/^\S+@\S+\.\S+$/.test(input.email.trim())) throw new Error("Please enter a valid email address.");
   if (input.message.trim().length < 10) throw new Error("Please enter a longer message.");
-  await Promise.resolve();
+  const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+  if (response.status === 429) throw new Error("You have sent too many messages. Please wait a few minutes and try again.");
+  if (!response.ok) {
+    const body = await response.json().catch(() => null) as { error?: string } | null;
+    throw new Error(body?.error || "We could not send your message. Please try again.");
+  }
 }
 
-export type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, SkillGroup } from "./types";
+export type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, Settings, SkillGroup } from "./types";
