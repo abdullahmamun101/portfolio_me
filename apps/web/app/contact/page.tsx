@@ -1,1 +1,10 @@
-export default function ContactPage() { return <main className="placeholder"><section className="page-shell container"><p className="label">Let’s talk</p><h1 className="headline" style={{ marginTop: 40 }}>Contact</h1><p style={{ marginTop: 48, color: "var(--color-text-muted)", fontSize: 22 }}>Contact page placeholder</p></section></main>; }
+import type { Metadata } from "next";
+import { fetchContactContent, fetchProfile } from "../../lib/content";
+import ContactView from "./contact-view";
+
+export const metadata: Metadata = { title: "Contact | Abdullah Al Mamun", description: "Start a conversation with Abdullah Al Mamun about a web project, junior role, or freelance collaboration.", openGraph: { title: "Contact | Abdullah Al Mamun", description: "Start a conversation about a web project, junior role, or freelance collaboration.", type: "website" } };
+
+export default async function ContactPage() {
+  const [content, profile] = await Promise.all([fetchContactContent(), fetchProfile()]);
+  return <ContactView content={content} profile={profile} />;
+}

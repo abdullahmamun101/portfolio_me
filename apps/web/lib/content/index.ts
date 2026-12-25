@@ -1,4 +1,4 @@
-import type { AboutContent, HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
+import type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, SkillGroup } from "./types";
 
 const projects: Project[] = [
   { id: "devstack", name: "DevStack", summary: "A developer workspace for shipping full-stack products.", stack: ["React", "TypeScript", "Tailwind"], category: "frontend", href: "/projects", image: "/project-placeholder.svg", liveUrl: null, sourceUrl: null },
@@ -18,6 +18,11 @@ const skills: SkillGroup[] = [
 
 const profile: Profile = { name: "Abdullah Al Mamun", role: "Full Stack Developer", location: "Dhaka, Bangladesh", bio: "I build full stack web apps with Next.js, Express and MongoDB.", email: "[YOUR EMAIL]" };
 const messages: Message[] = [];
+const contactContent: ContactContent = {
+  eyebrow: "Let’s design something together. Write to", intro: "Email is the quickest way to start a conversation.", emailUnavailable: "Email not configured yet", copyLabel: "Click to copy", copiedLabel: "Copied to clipboard",
+  getStartedLabel: "Get Started", getStartedLinkLabel: "Go", projectsLabel: "Projects", aboutLabel: "About", homeLabel: "Home", locationLabel: "Location", availability: "Open to junior roles & freelance projects", socialLabel: "Social",
+  socials: [{ label: "GitHub", href: null }, { label: "LinkedIn", href: null }], formTitle: "Or send a message", nameLabel: "Name", emailLabel: "Email", messageLabel: "Message", namePlaceholder: "Your name", emailPlaceholder: "you@example.com", messagePlaceholder: "Tell me a little about the project", submitLabel: "Send message", sendingLabel: "Sending…", successMessage: "Thanks — your message is ready to be connected to the admin inbox.", errorMessage: "Please check the form and try again.", ctaLabel: "That’s all for now", ctaTitle: "Got a project in mind? Let’s talk.", ctaLinkLabel: "Back to home",
+};
 const aboutContent: AboutContent = {
   heroKicker: "Portfolio",
   heroTitle: "About",
@@ -103,5 +108,13 @@ export async function fetchMessages(): Promise<Message[]> { return messages.map(
 export async function fetchHomeContent(): Promise<HomeContent> { return { ...homeContent }; }
 export async function fetchProjectsContent(): Promise<ProjectsContent> { return { ...projectsContent, filters: projectsContent.filters.map(filter => ({ ...filter })) }; }
 export async function fetchAboutContent(): Promise<AboutContent> { return { ...aboutContent, techChips: aboutContent.techChips.map(chip => ({ ...chip })), processWeeks: [...aboutContent.processWeeks], processSteps: aboutContent.processSteps.map(step => ({ ...step })), marqueeWords: [...aboutContent.marqueeWords] }; }
+export async function fetchContactContent(): Promise<ContactContent> { return { ...contactContent, socials: contactContent.socials.map(social => ({ ...social })) }; }
+export async function sendMessage(input: SendMessageInput): Promise<void> {
+  if (input.honeypot?.trim()) throw new Error("Spam submission rejected.");
+  if (input.name.trim().length < 2) throw new Error("Please enter your name.");
+  if (!/^\S+@\S+\.\S+$/.test(input.email.trim())) throw new Error("Please enter a valid email address.");
+  if (input.message.trim().length < 10) throw new Error("Please enter a longer message.");
+  await Promise.resolve();
+}
 
-export type { AboutContent, HomeContent, Message, Profile, Project, ProjectsContent, SkillGroup } from "./types";
+export type { AboutContent, ContactContent, HomeContent, Message, Profile, Project, ProjectsContent, SendMessageInput, SkillGroup } from "./types";

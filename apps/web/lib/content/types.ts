@@ -67,6 +67,17 @@ export type ProjectsContent = {
   ctaLinkLabel: string;
 };
 
+export type ContactSocial = { label: string; href: string | null };
+export type ContactContent = {
+  eyebrow: string; intro: string; emailUnavailable: string; copyLabel: string; copiedLabel: string;
+  getStartedLabel: string; getStartedLinkLabel: string; projectsLabel: string; aboutLabel: string; homeLabel: string;
+  locationLabel: string; availability: string; socialLabel: string; socials: ContactSocial[];
+  formTitle: string; nameLabel: string; emailLabel: string; messageLabel: string; namePlaceholder: string;
+  emailPlaceholder: string; messagePlaceholder: string; submitLabel: string; sendingLabel: string;
+  successMessage: string; errorMessage: string; ctaLabel: string; ctaTitle: string; ctaLinkLabel: string;
+};
+export type SendMessageInput = { name: string; email: string; message: string; honeypot?: string };
+
 export type AboutTechChip = {
   label: string;
   icon: string;

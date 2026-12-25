@@ -1,0 +1,24 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { toast } from "sonner";
+import { sendMessage } from "../../lib/content";
+import type { ContactContent, Profile } from "../../lib/content";
+import styles from "./contact.module.css";
+
+type Props = { content: ContactContent; profile: Profile };
+export default function ContactView({ content, profile }: Props) {
+  const [copied, setCopied] = useState(false); const [sending, setSending] = useState(false); const [formError, setFormError] = useState(""); const reduce = useReducedMotion(); const emailReady = Boolean(profile.email && !profile.email.includes("["));
+  const copyEmail = async () => { if (!emailReady) return; try { await navigator.clipboard.writeText(profile.email); setCopied(true); toast.success(content.copiedLabel); window.setTimeout(() => setCopied(false), 1800); } catch { toast.error("Could not copy the email address."); } };
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => { event.preventDefault(); const form = new FormData(event.currentTarget); setFormError(""); setSending(true); try { await sendMessage({ name: String(form.get("name") ?? ""), email: String(form.get("email") ?? ""), message: String(form.get("message") ?? ""), honeypot: String(form.get("website") ?? "") }); toast.success(content.successMessage); event.currentTarget.reset(); } catch (error) { const message = error instanceof Error ? error.message : content.errorMessage; setFormError(message); toast.error(message); } finally { setSending(false); } };
+  return <main className={styles.page}>
+    <motion.section className={styles.panel} aria-labelledby="contact-title" initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, ease: [0.22, 1, 0.36, 1] }}>
+      <div className={styles.heroGrid}><div className={styles.copyColumn}><span className={styles.marker} aria-hidden="true"><i /></span><p className={styles.eyebrow}>{content.eyebrow}</p><h1 id="contact-title" className={styles.emailHeading}>{emailReady ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : content.emailUnavailable}</h1><button className={styles.copyButton} type="button" onClick={copyEmail} disabled={!emailReady} aria-label={emailReady ? content.copyLabel : content.emailUnavailable}>{copied ? content.copiedLabel : content.copyLabel}</button></div><Link className={styles.startCard} href="#message-form"><span>{content.getStartedLabel}</span><span className={styles.startButton}>{content.getStartedLinkLabel}<span aria-hidden="true">&#8594;</span></span></Link></div>
+      <div className={styles.middleGrid}><nav className={styles.pageLinks} aria-label="Contact navigation"><Link href="/projects">{content.projectsLabel}</Link><Link href="/about">{content.aboutLabel}</Link><Link href="/">{content.homeLabel}</Link></nav><div className={styles.locationBlock}><span className={styles.rings} aria-hidden="true" /><h2>{content.locationLabel}</h2><p>{profile.location}</p><p>{content.availability}</p></div><div className={styles.socialBlock}><p className="label">{content.socialLabel}</p>{content.socials.map((social) => social.href ? <a key={social.label} href={social.href}>{social.label}</a> : <span key={social.label} className={styles.unavailable}>{social.label} - unavailable</span>)}</div></div>
+      <form id="message-form" className={styles.form} onSubmit={submit} noValidate><div className={styles.formHeading}><p className="label">Message</p><h2>{content.formTitle}</h2></div><div className={styles.formFields}><label>{content.nameLabel}<input name="name" required minLength={2} placeholder={content.namePlaceholder} autoComplete="name" aria-invalid={Boolean(formError)} /></label><label>{content.emailLabel}<input name="email" required type="email" placeholder={content.emailPlaceholder} autoComplete="email" aria-invalid={Boolean(formError)} /></label><label className={styles.messageField}>{content.messageLabel}<textarea name="message" required minLength={10} placeholder={content.messagePlaceholder} rows={4} aria-invalid={Boolean(formError)} /></label><label className={styles.honeypot} aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>{formError ? <p className={styles.formError} role="alert">{formError}</p> : null}<button className={styles.submitButton} type="submit" disabled={sending}>{sending ? content.sendingLabel : content.submitLabel}<span aria-hidden="true">&#8594;</span></button></form>
+      <div className={styles.wordmark} aria-hidden="true">{profile.name.split(" ")[0]}</div>
+    </motion.section>
+    <section className={styles.cta} aria-labelledby="contact-cta-title"><p className="label">{content.ctaLabel}</p><h2 id="contact-cta-title">{content.ctaTitle}</h2><Link href="/">{content.ctaLinkLabel}<span aria-hidden="true">&#8599;</span></Link></section>
+  </main>;
+}
